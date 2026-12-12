@@ -53,4 +53,13 @@ pnpm preview
 
 These commands check types, generate the static site in `dist/`, and serve the latest build. Rebuild after edits. Drafts are excluded from the production pages, sitemap and RSS feed.
 
-Commit the finished post and its images on a branch and open a pull request. [GitHub Actions](.github/workflows/pages.yml) checks and builds pull requests. Merging into `main` automatically deploys the site to GitHub Pages.
+Work directly on `main`. Review what you stage and replace `git-testing` with your post directory.
+
+```sh
+git add -- src/content/blog/git-testing
+git diff --cached --stat
+git commit -m "post: Git testing"
+git push origin main
+```
+
+Each push to `main` runs [GitHub Actions](.github/workflows/pages.yml) to check, build and deploy the site. Verify the [Pages run](https://github.com/sunowind/sunowind.github.io/actions/workflows/pages.yml) and the published page. To redeploy manually, run the Pages workflow on `main`.
