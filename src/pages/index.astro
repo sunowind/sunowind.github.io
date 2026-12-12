@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'
+import Projects from '../components/Projects.astro'
+import List from '../components/List.astro'
+import { posts } from '../posts'
+const recent = (await posts()).slice(0, 5)
+---
+<Base>
+  <h1>Hi, I’m Sunowind.</h1>
+  <p>我喜欢做些小工具，让写代码更顺手。<br />这里记录开发过程中的实验、取舍和想法。</p>
+  <Projects featured />
+  {recent.length > 0 && <section>
+    <h2><a href="/blog/">Writing</a></h2>
+    <List items={recent} />
+  </section>}
+</Base>

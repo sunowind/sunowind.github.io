@@ -1,0 +1,45 @@
+---
+import '../style.css'
+interface Props { title?: string }
+const { title } = Astro.props
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title ? title + ' · Sunowind' : 'Sunowind'}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme) document.documentElement.style.colorScheme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="name" href="/">Sunowind</a>
+      <nav>
+        <a href="/blog/">Blog</a>
+        <a href="/projects/">Projects</a>
+        <a href="https://github.com/sunowind">GitHub ↗</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <span>© Sunowind</span>
+      <button hidden aria-label="切换明暗主题" title="切换明暗主题">◐</button>
+    </footer>
+    <script>
+      const toggle = document.querySelector('footer button') as HTMLButtonElement
+      toggle.hidden = false
+      toggle.onclick = () => {
+        const style = document.documentElement.style
+        const dark = style.colorScheme ? style.colorScheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        style.colorScheme = dark ? 'light' : 'dark'
+        try { localStorage.setItem('theme', style.colorScheme) } catch {}
+      }
+    </script>
+  </body>
+</html>
