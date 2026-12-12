@@ -3,7 +3,7 @@ import type { posts } from '../posts'
 interface Props { items: Awaited<ReturnType<typeof posts>> }
 ---
 <ul>
-  {Astro.props.items.map(({ slug, title, day }) =>
-    <li><a href={'/blog/' + slug + '/'}>{title}</a><time datetime={day}>{day}</time></li>
+  {Astro.props.items.map(({ slug, title, day, entry }) =>
+    <li><a href={'/blog/' + slug + '/'}>{entry.data.draft && "[草稿] "}{title}</a><time datetime={day}>{day}</time></li>
   )}
 </ul>
