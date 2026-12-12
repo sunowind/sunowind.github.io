@@ -1,0 +1,19 @@
+{
+  "name": "sunowind-site",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.27.0",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.0",
+    "typescript": "5.9.3"
+  }
+}
