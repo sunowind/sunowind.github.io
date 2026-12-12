@@ -1,7 +1,10 @@
 ---
 import '../style.css'
-interface Props { title?: string }
+interface Props { title?: string; noindex?: boolean }
 const { title } = Astro.props
+const pageTitle = title ? title + ' · Sunowind' : 'Sunowind'
+const description = 'Sunowind 的技术实践、思考和日常探索，关注开发工具、AI 与软件工程。'
+const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -9,7 +12,18 @@ const { title } = Astro.props
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title ? title + ' · Sunowind' : 'Sunowind'}</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {Astro.props.noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+      </>
+    )}
+    <link rel="alternate" type="application/rss+xml" title="Sunowind" href="/rss.xml" />
     <script is:inline>
       try {
         const theme = localStorage.getItem('theme')
@@ -22,13 +36,12 @@ const { title } = Astro.props
       <a class="name" href="/">Sunowind</a>
       <nav>
         <a href="/blog/">Blog</a>
-        <a href="/projects/">Projects</a>
         <a href="https://github.com/sunowind">GitHub ↗</a>
       </nav>
     </header>
     <main><slot /></main>
     <footer>
-      <span>© Sunowind</span>
+      <span>© Sunowind　<a href="/rss.xml">RSS</a></span>
       <button hidden aria-label="切换明暗主题" title="切换明暗主题">◐</button>
     </footer>
     <script>

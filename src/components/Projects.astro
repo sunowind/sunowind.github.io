@@ -1,9 +1,0 @@
----
-import { projects } from '../data/projects'
-interface Props { featured?: boolean }
-const items = projects.filter(item => !Astro.props.featured || item.featured)
----
-{items.length > 0 && <section>
-  {Astro.props.featured && <h2><a href="/projects/">Projects</a></h2>}
-  {items.map(item => <p><a href={item.url}>{item.name} ↗</a> <span>{item.description}</span></p>)}
-</section>}
